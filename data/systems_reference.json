@@ -1,0 +1,247 @@
+{
+  "description": "DHS/CBP container security systems structured reference for knowledge graph integration",
+  "last_updated": "2026-06-12",
+  "primary_agency": "Department of Homeland Security (DHS) / Customs and Border Protection (CBP)",
+  "partner_agencies": ["US Coast Guard", "ICE/HSI", "TSA", "USDA APHIS", "FDA", "FBI (NCIC)"],
+  "systems": {
+    "ATS": {
+      "full_name": "Automated Targeting System",
+      "type": "Risk scoring / decision support",
+      "established": 1990,
+      "operator": "CBP / National Targeting Center (NTC)",
+      "scope": "All cargo, passengers, vessels entering the US",
+      "location": "Sterling, Virginia (NTC)",
+      "modules": ["ATS-Inbound (cargo)", "ATS-Land", "ATS-Passenger", "ATS-Outbound", "ATS-TF", "UPAX", "TVS"],
+      "data_sources": [
+        "Automated Manifest System (AMS)",
+        "Importer Security Filing (ISF / 10+2)",
+        "Vessel Stow Plans",
+        "Container Status Messages",
+        "Automated Commercial Environment (ACE)",
+        "TECS (Treasury Enforcement Communications System)",
+        "SEACATS (Seized Assets and Case Tracking System)",
+        "NCIC (FBI National Crime Information Center)",
+        "IDENT/HART (biometric identity)",
+        "Nlets (law enforcement communications)",
+        "ICE/HSI investigative databases",
+        "State DMV records",
+        "Commercial data aggregators",
+        "SEVIS (student/exchange visitor records)",
+        "Passenger Name Records (PNR)",
+        "Advance Passenger Information (API)"
+      ],
+      "scoring": {
+        "method": "Maritime national security weight set — rules-based, each rule has a weight",
+        "rule_trigger": "Rule fires when condition is met (watchlist match, high-risk routing, commodity flag, etc.)",
+        "output_categories": ["LOW", "MEDIUM", "HIGH"],
+        "low": "No examination; cleared",
+        "medium": "Officer document review; possible examination",
+        "high": "Mandatory examination hold",
+        "classification": "Rules and weights classified as Law Enforcement Sensitive",
+        "retention": "15 years minimum"
+      },
+      "weaknesses": [
+        "Relies on manifest data (least reliable source)",
+        "Only 2 simulated terrorist tests conducted pre-deployment",
+        "No national tracking of inspection results by risk category",
+        "No external peer review during development",
+        "Black-box — importers cannot see why they were flagged"
+      ]
+    },
+    "SEACATS": {
+      "full_name": "Seized Assets and Case Tracking System",
+      "type": "Case management / enforcement tracking",
+      "operator": "CBP / ICE",
+      "scope": "Post-interception lifecycle of all CBP enforcement cases",
+      "function": "Tracks physical inventory of seized assets, disposition, administrative and criminal cases",
+      "feeds_into_ATS": true,
+      "data_elements": [
+        "Case ID and enforcement type",
+        "Seized asset description, value, weight, quantity",
+        "Vessel / container / conveyance identifiers",
+        "Shipper, consignee, importer, carrier identities",
+        "Port of seizure, date/time",
+        "Arresting officer details",
+        "Disposition outcome (criminal/civil/voluntary abandon)",
+        "Links to ICE/HSI case records"
+      ],
+      "enforcement_types": ["Narcotics", "Commercial fraud", "WMD", "IP violation", "Sanctions evasion", "Money laundering"],
+      "disposition_options": ["Criminal referral", "Civil forfeiture", "Voluntary abandonment", "Return to owner"]
+    },
+    "CSI": {
+      "full_name": "Container Security Initiative",
+      "established": "January 2002",
+      "operator": "CBP",
+      "type": "Foreign port pre-screening program",
+      "participating_ports": 61,
+      "us_bound_cargo_coverage_pct": 72,
+      "officers_deployed": 209,
+      "annual_cost_usd": 143000000,
+      "exams_fy2007": 137000,
+      "exam_completion_rate_pct": 96,
+      "process": [
+        "ATS pre-scores US-bound manifests at foreign port",
+        "High-risk containers flagged → referral to host customs",
+        "Host customs scans with NII / radiation detector",
+        "If clean → cleared for loading; ATS record updated",
+        "If anomaly → joint physical inspection → possible seizure or denial of loading"
+      ],
+      "weaknesses": [
+        "Cannot observe examinations at 6 of 61 ports (host restriction)",
+        "Hand-held radiation detectors prohibited at 4 ports",
+        "Only 16 of 61 ports use verified-capability equipment",
+        "No assessment of host government integrity programs",
+        "28% of US-bound cargo not covered"
+      ]
+    },
+    "CTPAT": {
+      "full_name": "Customs-Trade Partnership Against Terrorism",
+      "established": 2002,
+      "type": "Voluntary trusted-trader program",
+      "operator": "CBP",
+      "eligible_members": ["Importers", "Customs brokers", "Freight forwarders", "Sea/air/land carriers", "3PLs", "Foreign manufacturers"],
+      "benefits": [
+        "Reduced ATS examination frequency",
+        "Front of the line at CES examinations",
+        "Reduced demurrage/detention from exam delays",
+        "Mutual Recognition with EU, Japan, Korea, Canada, Mexico, NZ, Jordan, Israel, and others"
+      ],
+      "requirements": [
+        "Supply chain security risk assessments",
+        "Physical security controls (seals, access, inspections)",
+        "Personnel training and background checks",
+        "Partner vetting procedures",
+        "Annual CBP validation; revalidation every 4 years"
+      ],
+      "ats_impact": "C-TPAT certified importer + carrier + broker each contribute negative weight → can pull medium-risk shipment to low-risk"
+    },
+    "ISF_10_2": {
+      "full_name": "Importer Security Filing (10+2)",
+      "effective_date": "2009-01-26",
+      "type": "Advance cargo filing requirement",
+      "operator": "CBP",
+      "system": "Automated Commercial Environment (ACE)",
+      "deadline_before_departure_hours": 24,
+      "importer_10_elements": [
+        "Manufacturer name and address",
+        "Seller name and address",
+        "Buyer name and address",
+        "Ship-to name and address",
+        "Container stuffing location",
+        "Consolidator (stuffer) name and address",
+        "Importer of record number / FTZ applicant ID",
+        "Consignee number",
+        "Country of origin",
+        "Commodity HTS-6 code"
+      ],
+      "carrier_2_elements": [
+        "Vessel stow plan (container positions aboard)",
+        "Container status messages"
+      ],
+      "penalties": {
+        "per_violation_usd": 5000,
+        "additional": ["Liquidated damages", "Do Not Load hold on missing ISF containers", "ATS elevated score for repeat violators"]
+      }
+    },
+    "NTC": {
+      "full_name": "National Targeting Center (Cargo Division: NTCC)",
+      "established": 2001,
+      "location": "Sterling, Virginia",
+      "operator": "CBP",
+      "staffing": "CBP + Coast Guard + multiple federal agencies (24/7)",
+      "function": "Continuous real-time risk assessment of all US-bound cargo",
+      "capability": [
+        "Re-scores cargo mid-voyage when new intelligence arrives",
+        "Issues examination orders to port officers",
+        "Coordinates with CSI officers at foreign ports",
+        "Handles ~28% of US-bound cargo not covered by CSI ports"
+      ],
+      "partner_centers": [
+        "Maritime Intelligence Fusion Center – Atlantic (Dam Neck VA)",
+        "Maritime Intelligence Fusion Center – Pacific (Alameda CA)"
+      ]
+    },
+    "USCG_IPS": {
+      "full_name": "International Port Security Program",
+      "operator": "US Coast Guard",
+      "trading_partners_assessed": 123,
+      "countries_with_conditions_of_entry": 21,
+      "function": "Assesses foreign maritime trading partners for antiterrorism measures",
+      "consequence_of_noncompliance": "Conditions of Entry placed on vessels arriving from non-compliant countries"
+    }
+  },
+  "examination_types": {
+    "RPM_passive": {
+      "description": "Radiation Portal Monitor — passive scan at terminal gates",
+      "trigger": "All containers (passive)",
+      "timeline_hours": 0.01,
+      "cost_to_importer_usd": 0
+    },
+    "VACIS_NII": {
+      "description": "Vehicle and Cargo Inspection System / Non-Intrusive Inspection X-ray",
+      "trigger": "Moderate ATS score; first-line check",
+      "timeline_days": "2-3",
+      "cost_to_importer_usd_range": [150, 350]
+    },
+    "tailgate": {
+      "description": "Backdoor / tailgate visual inspection — container doors opened, spot-check",
+      "trigger": "Physical anomaly from X-ray or manifest discrepancy",
+      "timeline_days": "2-3",
+      "cost_to_importer_usd_range": [150, 350]
+    },
+    "intensive_CES": {
+      "description": "Intensive examination at Customs Examination Station — full devanning",
+      "trigger": "High ATS score; suspected WME, narcotics, major fraud",
+      "timeline_days": "5-14",
+      "cost_to_importer_usd_range": [500, 2500]
+    },
+    "USDA": {
+      "description": "Agricultural / phytosanitary inspection",
+      "trigger": "Agricultural commodity, wooden packing material",
+      "timeline_days": "1-5",
+      "cost_to_importer_usd": "USDA fees"
+    },
+    "FDA_hold": {
+      "description": "FDA review for food, drugs, cosmetics, medical devices",
+      "trigger": "Import under FDA jurisdiction",
+      "timeline_days": "2-30",
+      "cost_to_importer_usd": "FDA fees"
+    }
+  },
+  "hold_types": {
+    "CET": "CBP Anti-Terrorism Contraband Enforcement Team — terrorism / national security",
+    "Manifest": "Missing or incorrect manifest data (ISF/AMS discrepancy)",
+    "Commercial_Enforcement": "Customs violation — fraud, undervaluation, mislabelling",
+    "Statistical_Validation": "Data discrepancy requiring verification",
+    "PGA": "Partner Government Agency — FDA, USDA, EPA requirement"
+  },
+  "workflow": {
+    "flagging_to_release": [
+      "1. ATS scores shipment LOW/MEDIUM/HIGH (pre-arrival)",
+      "2. HIGH score → CBP places electronic hold via ABI",
+      "3. Broker/carrier/notify party notified electronically",
+      "4. CBP officer reviews rule firings → selects exam type",
+      "5. Examination conducted (VACIS / Tailgate / Intensive)",
+      "6a. Clean → hold released → container delivered",
+      "6b. Violation → SEACATS case opened → criminal/civil referral → future ATS score elevated for all parties",
+      "6c. Admin violation → conditional release + liquidated damages"
+    ]
+  },
+  "performance_summary": {
+    "sources": ["GAO-25-106953 (Jan 2025)", "GAO-08-187 (2008)", "GAO-04-557T (2004)"],
+    "critical_deficiencies": [
+      "No objective measurable performance goals for maritime security approach (GAO 2025)",
+      "No performance measures to assess progress (GAO 2025)",
+      "Manifest data — ATS primary feed — is 'least reliable type of information' (GAO 2004)",
+      "Only 2 simulated terrorist tests on ATS before deployment (GAO 2004)",
+      "No national container inspection result tracking by risk category (GAO 2004)",
+      "28% of US-bound cargo not covered by CSI (GAO 2025)"
+    ],
+    "coverage": {
+      "csi_ports": 61,
+      "us_bound_cargo_pct": 72,
+      "annual_exams_fy2007": 137000,
+      "exam_completion_rate_pct": 96
+    }
+  }
+}
